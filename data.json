@@ -1,0 +1,334 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "lastUpdated": "2026-03-18T14:00:00+08:00",
+    "source": "JARVIS Auto-Generated",
+    "apiEndpoint": "https://api.example.com/games",
+    "updateWebhook": "https://your-domain.com/api/update"
+  },
+  "steam": {
+    "count": 50,
+    "games": [
+      {
+        "id": 1,
+        "name": "Dota 2",
+        "type": "moba",
+        "typeName": "MOBA",
+        "rating": 4.8,
+        "players": "100 万+",
+        "description": "Valve 经典 MOBA 游戏，5v5 团队竞技",
+        "image": "🎮",
+        "link": "https://store.steampowered.com/app/570"
+      },
+      {
+        "id": 2,
+        "name": "Counter-Strike 2",
+        "type": "fps",
+        "typeName": "射击",
+        "rating": 4.7,
+        "players": "100 万+",
+        "description": "经典战术射击游戏续作",
+        "image": "🔫",
+        "link": "https://store.steampowered.com/app/730"
+      },
+      {
+        "id": 3,
+        "name": "Apex Legends",
+        "type": "fps",
+        "typeName": "射击",
+        "rating": 4.5,
+        "players": "50 万+",
+        "description": "快节奏大逃杀射击游戏",
+        "image": "🎯",
+        "link": "https://store.steampowered.com/app/1172470"
+      },
+      {
+        "id": 4,
+        "name": "Warframe",
+        "type": "action",
+        "typeName": "动作",
+        "rating": 4.6,
+        "players": "10 万+",
+        "description": "科幻动作角色扮演游戏",
+        "image": "🤖",
+        "link": "https://store.steampowered.com/app/230410"
+      },
+      {
+        "id": 5,
+        "name": "Path of Exile",
+        "type": "rpg",
+        "typeName": "RPG",
+        "rating": 4.7,
+        "players": "10 万+",
+        "description": "黑暗奇幻 ARPG 杰作",
+        "image": "⚔️",
+        "link": "https://store.steampowered.com/app/238960"
+      },
+      {
+        "id": 6,
+        "name": "Team Fortress 2",
+        "type": "fps",
+        "typeName": "射击",
+        "rating": 4.6,
+        "players": "5 万+",
+        "description": "经典团队射击游戏",
+        "image": "🎩",
+        "link": "https://store.steampowered.com/app/440"
+      },
+      {
+        "id": 7,
+        "name": "Destiny 2",
+        "type": "fps",
+        "typeName": "射击",
+        "rating": 4.3,
+        "players": "10 万+",
+        "description": "科幻 MMO 射击游戏",
+        "image": "🌌",
+        "link": "https://store.steampowered.com/app/1085660"
+      },
+      {
+        "id": 8,
+        "name": "Lost Ark",
+        "type": "rpg",
+        "typeName": "RPG",
+        "rating": 4.2,
+        "players": "10 万+",
+        "description": "奇幻 MMORPG 冒险",
+        "image": "🗡️",
+        "link": "https://store.steampowered.com/app/1599340"
+      },
+      {
+        "id": 9,
+        "name": "Genshin Impact",
+        "type": "rpg",
+        "typeName": "RPG",
+        "rating": 4.5,
+        "players": "50 万+",
+        "description": "开放世界动作 RPG",
+        "image": "✨",
+        "link": "https://store.steampowered.com/app/1628350"
+      },
+      {
+        "id": 10,
+        "name": "Brawlhalla",
+        "type": "action",
+        "typeName": "动作",
+        "rating": 4.4,
+        "players": "5 万+",
+        "description": "平台格斗游戏",
+        "image": "🥊",
+        "link": "https://store.steampowered.com/app/291550"
+      }
+    ]
+  },
+  "epic": {
+    "count": 30,
+    "games": [
+      {
+        "id": 101,
+        "name": "Fortnite",
+        "type": "fps",
+        "typeName": "射击",
+        "rating": 4.5,
+        "players": "100 万+",
+        "description": "现象级大逃杀游戏",
+        "image": "🏰",
+        "link": "https://store.epicgames.com/fortnite"
+      },
+      {
+        "id": 102,
+        "name": "Rocket League",
+        "type": "sports",
+        "typeName": "体育",
+        "rating": 4.7,
+        "players": "50 万+",
+        "description": "足球 + 赛车的独特组合",
+        "image": "🚗",
+        "link": "https://store.epicgames.com/rocket-league"
+      },
+      {
+        "id": 103,
+        "name": "Fall Guys",
+        "type": "action",
+        "typeName": "动作",
+        "rating": 4.3,
+        "players": "10 万+",
+        "description": "欢乐多人闯关游戏",
+        "image": "🫘",
+        "link": "https://store.epicgames.com/fall-guys"
+      },
+      {
+        "id": 104,
+        "name": "Genshin Impact",
+        "type": "rpg",
+        "typeName": "RPG",
+        "rating": 4.5,
+        "players": "50 万+",
+        "description": "开放世界动作 RPG",
+        "image": "✨",
+        "link": "https://store.epicgames.com/genshin-impact"
+      },
+      {
+        "id": 105,
+        "name": "Dauntless",
+        "type": "action",
+        "typeName": "动作",
+        "rating": 4.2,
+        "players": "1 万+",
+        "description": "怪物狩猎动作 RPG",
+        "image": "🐉",
+        "link": "https://store.epicgames.com/dauntless"
+      },
+      {
+        "id": 106,
+        "name": "World of Warships",
+        "type": "strategy",
+        "typeName": "策略",
+        "rating": 4.3,
+        "players": "5 万+",
+        "description": "海战策略游戏",
+        "image": "🚢",
+        "link": "https://store.epicgames.com/world-of-warships"
+      },
+      {
+        "id": 107,
+        "name": "Smite",
+        "type": "moba",
+        "typeName": "MOBA",
+        "rating": 4.2,
+        "players": "1 万+",
+        "description": "神之 MOBA 游戏",
+        "image": "⚡",
+        "link": "https://store.epicgames.com/smite"
+      },
+      {
+        "id": 108,
+        "name": "Paladins",
+        "type": "fps",
+        "typeName": "射击",
+        "rating": 4.1,
+        "players": "1 万+",
+        "description": "奇幻团队射击",
+        "image": "🛡️",
+        "link": "https://store.epicgames.com/paladins"
+      },
+      {
+        "id": 109,
+        "name": "Warframe",
+        "type": "action",
+        "typeName": "动作",
+        "rating": 4.6,
+        "players": "10 万+",
+        "description": "科幻动作角色扮演",
+        "image": "🤖",
+        "link": "https://store.epicgames.com/warframe"
+      },
+      {
+        "id": 110,
+        "name": "Core",
+        "type": "action",
+        "typeName": "动作",
+        "rating": 4.0,
+        "players": "1 万+",
+        "description": "游戏创作平台",
+        "image": "🎨",
+        "link": "https://store.epicgames.com/core"
+      }
+    ]
+  },
+  "highRating": {
+    "count": 50,
+    "games": [
+      {
+        "id": 201,
+        "name": "Dota 2",
+        "platform": "Steam",
+        "rating": 4.8,
+        "type": "MOBA",
+        "description": "Valve 经典 MOBA",
+        "image": "🏆"
+      },
+      {
+        "id": 202,
+        "name": "Counter-Strike 2",
+        "platform": "Steam",
+        "rating": 4.7,
+        "type": "射击",
+        "description": "战术射击巅峰",
+        "image": "🎯"
+      },
+      {
+        "id": 203,
+        "name": "Rocket League",
+        "platform": "Epic",
+        "rating": 4.7,
+        "type": "体育",
+        "description": "赛车足球",
+        "image": "🚗"
+      },
+      {
+        "id": 204,
+        "name": "Path of Exile",
+        "platform": "Steam",
+        "rating": 4.7,
+        "type": "RPG",
+        "description": "暗黑类 ARPG",
+        "image": "💀"
+      },
+      {
+        "id": 205,
+        "name": "Warframe",
+        "platform": "Steam/Epic",
+        "rating": 4.6,
+        "type": "动作",
+        "description": "科幻动作",
+        "image": "🤖"
+      },
+      {
+        "id": 206,
+        "name": "Team Fortress 2",
+        "platform": "Steam",
+        "rating": 4.6,
+        "type": "射击",
+        "description": "经典团队射击",
+        "image": "🎩"
+      },
+      {
+        "id": 207,
+        "name": "Apex Legends",
+        "platform": "Steam",
+        "rating": 4.5,
+        "type": "射击",
+        "description": "大逃杀",
+        "image": "🔫"
+      },
+      {
+        "id": 208,
+        "name": "Genshin Impact",
+        "platform": "Steam/Epic",
+        "rating": 4.5,
+        "type": "RPG",
+        "description": "开放世界",
+        "image": "✨"
+      },
+      {
+        "id": 209,
+        "name": "Fortnite",
+        "platform": "Epic",
+        "rating": 4.5,
+        "type": "射击",
+        "description": "大逃杀建造",
+        "image": "🏰"
+      },
+      {
+        "id": 210,
+        "name": "Brawlhalla",
+        "platform": "Steam",
+        "rating": 4.4,
+        "type": "动作",
+        "description": "平台格斗",
+        "image": "🥊"
+      }
+    ]
+  }
+}

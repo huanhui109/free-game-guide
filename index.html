@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 免费游戏指南 2026 | Steam & Epic</title>
+    <style>
+        :root {
+            --bg-primary: #0f0f1a;
+            --bg-secondary: #1a1a2e;
+            --bg-card: #16213e;
+            --accent-steam: #1b2838;
+            --accent-epic: #2d2d2d;
+            --neon-green: #00ff88;
+            --neon-blue: #00d4ff;
+            --neon-purple: #bd00ff;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--bg-secondary), var(--bg-card));
+            padding: 3rem 2rem;
+            text-align: center;
+            border-bottom: 2px solid var(--neon-blue);
+            box-shadow: 0 4px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, var(--neon-green), var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: var(--bg-card);
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--neon-blue);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--neon-green);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Navigation */
+        .nav {
+            background: var(--bg-secondary);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            background: var(--bg-card);
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .nav-links a:hover {
+            border-color: var(--neon-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+        }
+
+        .nav-links a.active {
+            background: var(--neon-blue);
+            color: var(--bg-primary);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            padding-left: 1rem;
+            border-left: 4px solid var(--neon-green);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Game Grid */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .game-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.2);
+            border-color: var(--neon-blue);
+        }
+
+        .game-image {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, var(--bg-secondary), var(--bg-primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .game-info {
+            padding: 1.5rem;
+        }
+
+        .game-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .game-meta {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .game-tag {
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .tag-steam {
+            background: rgba(27, 40, 56, 0.8);
+            color: #66c0f4;
+        }
+
+        .tag-epic {
+            background: rgba(45, 45, 45, 0.8);
+            color: var(--neon-green);
+        }
+
+        .tag-type {
+            background: rgba(189, 0, 255, 0.3);
+            color: var(--neon-purple);
+        }
+
+        .game-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+        }
+
+        .stars {
+            color: #ffd700;
+        }
+
+        .rating-number {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .game-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.75rem;
+            line-height: 1.5;
+        }
+
+        /* Filter Buttons */
+        .filter-bar {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.25rem;
+            border-radius: 20px;
+            border: 1px solid var(--neon-blue);
+            background: transparent;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--neon-blue);
+            color: var(--bg-primary);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer a {
+            color: var(--neon-blue);
+            text-decoration: none;
+        }
+
+        .update-info {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        /* Loading Animation */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .loading {
+            animation: pulse 1.5s infinite;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .stats {
+                gap: 1rem;
+            }
+
+            .game-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <h1>🎮 免费游戏指南 2026</h1>
+        <p>Steam & Epic 热门免费游戏完整收录</p>
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number" id="steam-count">50</div>
+                <div class="stat-label">Steam 热门</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="epic-count">30</div>
+                <div class="stat-label">Epic 热门</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="high-rating-count">50</div>
+                <div class="stat-label">高分推荐</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="total-count">130</div>
+                <div class="stat-label">总计</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-links">
+            <a href="#steam" class="active">Steam 热门</a>
+            <a href="#epic">Epic 热门</a>
+            <a href="#high-rating">高分推荐</a>
+            <a href="#about">关于</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Steam Section -->
+        <section id="steam" class="section">
+            <h2 class="section-title">🔵 Steam 热门免费游戏 Top 50</h2>
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">全部</button>
+                <button class="filter-btn" data-filter="moba">MOBA</button>
+                <button class="filter-btn" data-filter="fps">射击</button>
+                <button class="filter-btn" data-filter="action">动作</button>
+                <button class="filter-btn" data-filter="rpg">RPG</button>
+                <button class="filter-btn" data-filter="strategy">策略</button>
+            </div>
+            <div class="game-grid" id="steam-grid">
+                <!-- Games will be loaded from data.json -->
+            </div>
+        </section>
+
+        <!-- Epic Section -->
+        <section id="epic" class="section">
+            <h2 class="section-title">🟢 Epic 热门免费游戏 Top 30</h2>
+            <div class="game-grid" id="epic-grid">
+                <!-- Games will be loaded from data.json -->
+            </div>
+        </section>
+
+        <!-- High Rating Section -->
+        <section id="high-rating" class="section">
+            <h2 class="section-title">⭐ 高分免费游戏推荐 Top 50</h2>
+            <div class="game-grid" id="high-rating-grid">
+                <!-- Games will be loaded from data.json -->
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <h2 class="section-title">📖 关于本站</h2>
+            <div style="background: var(--bg-card); padding: 2rem; border-radius: 16px;">
+                <h3 style="margin-bottom: 1rem; color: var(--neon-blue);">数据来源</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                    本站游戏数据来源于 Steam 和 Epic 官方商店，定期更新确保信息准确。
+                </p>
+                <h3 style="margin-bottom: 1rem; color: var(--neon-blue);">更新频率</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                    - Steam 热门游戏：每周更新<br>
+                    - Epic 限免游戏：每日更新<br>
+                    - 高分推荐：每月更新
+                </p>
+                <h3 style="margin-bottom: 1rem; color: var(--neon-blue);">技术支持</h3>
+                <p style="color: var(--text-secondary);">
+                    由 JARVIS 智能管家提供数据支持和自动化更新服务
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>🎮 免费游戏指南 2026 | Made with ❤️ by JARVIS</p>
+        <p class="update-info">
+            最后更新：<span id="last-update">2026-03-18</span> | 
+            数据源：<a href="#" id="api-endpoint">API 配置中</a>
+        </p>
+        <p style="margin-top: 0.5rem; color: var(--text-secondary); font-size: 0.8rem;">
+            预留数据更新接口：/api/games/update (Webhook)
+        </p>
+    </footer>
+
+    <!-- Data and Scripts -->
+    <script src="data.json" id="game-data"></script>
+    <script src="script.js"></script>
+</body>
+</html>
