@@ -1,13 +1,14 @@
-// Game Website - Interactive Script
-// Version: 1.0.0
+// Game Website - Interactive Script v2.0
+// Powered by JARVIS · front-end-design skill
 // Last Updated: 2026-03-18
 
-// Configuration - 数据更新接口配置
+// Configuration
 const CONFIG = {
-  apiEndpoint: 'https://api.example.com/games',  // API 端点
-  updateWebhook: '/api/update',                   // Webhook 路径
-  autoUpdateInterval: 3600000,                    // 自动更新间隔 (1 小时)
-  version: '1.0.0'
+  apiEndpoint: '/api/games',
+  updateWebhook: '/api/update',
+  autoUpdateInterval: 3600000, // 1 hour
+  version: '2.0.0',
+  feishuDoc: 'https://www.feishu.cn/docx/R7AjdZExyo8P10xaDlAcYF6dnsf'
 };
 
 // State
@@ -16,41 +17,101 @@ let gamesData = null;
 
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
-  console.log('🎮 Game Website Loaded - Version:', CONFIG.version);
+  console.log('🎮 Game Website v' + CONFIG.version + ' Loaded');
+  console.log('📡 API Endpoint:', CONFIG.apiEndpoint);
+  console.log('📄 Feishu Doc:', CONFIG.feishuDoc);
+  
   loadGameData();
   setupFilters();
   setupNavigation();
-  updateLastModified();
+  setupScrollSpy();
 });
 
 // Load Game Data
 async function loadGameData() {
   try {
-    const response = await fetch('data.json');
+    const response = await fetch('data.json?t=' + Date.now());
     gamesData = await response.json();
     
-    // Update stats
-    document.getElementById('steam-count').textContent = gamesData.steam.count;
-    document.getElementById('epic-count').textContent = gamesData.epic.count;
-    document.getElementById('high-rating-count').textContent = gamesData.highRating.count;
-    document.getElementById('total-count').textContent = 
-      gamesData.steam.count + gamesData.epic.count + gamesData.highRating.count;
+    // Update stats with animation
+    animateStat('steam-count', gamesData.steam.count);
+    animateStat('epic-count', gamesData.epic.count);
+    animateStat('featured-count', gamesData.featured.length);
+    animateStat('total-count', gamesData.steam.count + gamesData.epic.count);
     
-    // Render games
-    renderGames('steam-grid', gamesData.steam.games);
-    renderGames('epic-grid', gamesData.epic.games);
-    renderGames('high-rating-grid', gamesData.highRating.games);
+    // Render sections
+    renderFeatured();
+    renderGames('steam-grid', gamesData.steam.games, 20);
+    renderGames('epic-grid', gamesData.epic.games, 15);
+    renderGames('top-rated-grid', gamesData.topRated.games, 20);
     
-    // Update API endpoint display
-    document.getElementById('api-endpoint').textContent = CONFIG.apiEndpoint;
-    document.getElementById('api-endpoint').href = CONFIG.apiEndpoint;
+    // Update footer
+    updateFooter(gamesData.meta);
+    
+    // Hide loading
+    document.getElementById('loading').style.display = 'none';
     
     console.log('✅ Game data loaded successfully');
   } catch (error) {
     console.error('❌ Failed to load game data:', error);
-    // Fallback: show loading message
-    showFallbackMessage();
+    showErrorMessage();
   }
+}
+
+// Animate Stat Numbers
+function animateStat(elementId, target) {
+  const element = document.getElementById(elementId);
+  if (!element) return;
+  
+  const duration = 1500;
+  const start = 0;
+  const increment = target / (duration / 16);
+  let current = start;
+  
+  const timer = setInterval(() => {
+    current += increment;
+    if (current >= target) {
+      element.textContent = target;
+      clearInterval(timer);
+    } else {
+      element.textContent = Math.floor(current);
+    }
+  }, 16);
+}
+
+// Render Featured Games
+function renderFeatured() {
+  const container = document.getElementById('featured-grid');
+  if (!container || !gamesData?.featured) return;
+  
+  container.innerHTML = '';
+  
+  gamesData.featured.forEach(game => {
+    const card = createFeaturedCard(game);
+    container.appendChild(card);
+  });
+}
+
+// Create Featured Card
+function createFeaturedCard(game) {
+  const card = document.createElement('div');
+  card.className = 'featured-card';
+  
+  card.innerHTML = `
+    <h3 class="featured-title">${game.icon} ${game.name}</h3>
+    <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem; flex-wrap: wrap;">
+      <span class="game-tag tag-type">${game.typeName}</span>
+      <span class="game-tag tag-rating">⭐ ${game.rating.toFixed(1)}</span>
+    </div>
+    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">
+      ${game.description}
+    </p>
+    <a href="${game.link}" target="_blank" rel="noopener" class="game-link" style="width: 100%; justify-content: center;">
+      🎮 免费下载
+    </a>
+  `;
+  
+  return card;
 }
 
 // Render Games
@@ -73,7 +134,7 @@ function renderGames(containerId, games, limit = 12) {
     moreBtn.style.cssText = 'grid-column: 1/-1; text-align: center; padding: 2rem;';
     moreBtn.innerHTML = `
       <button class="filter-btn" onclick="loadMoreGames('${containerId}')">
-        加载更多 (${games.length - limit} 款)
+        加载更多 (${games.length - limit} 款游戏)
       </button>
     `;
     container.appendChild(moreBtn);
@@ -84,36 +145,33 @@ function renderGames(containerId, games, limit = 12) {
 function createGameCard(game) {
   const card = document.createElement('div');
   card.className = 'game-card';
-  card.setAttribute('data-type', game.type || game.platform?.toLowerCase());
+  card.setAttribute('data-type', game.type);
   
-  const platformClass = game.platform ? 
-    (game.platform.includes('Steam') ? 'tag-steam' : 'tag-epic') : 
-    (game.link?.includes('steam') ? 'tag-steam' : 'tag-epic');
-  
-  const platformName = game.platform || (game.link?.includes('steam') ? 'Steam' : 'Epic');
+  const platformClass = game.platform?.toLowerCase().includes('steam') ? 'steam' : 'epic';
   
   card.innerHTML = `
-    <div class="game-image">${game.image || game.game?.image || '🎮'}</div>
-    <div class="game-info">
-      <h3 class="game-title">${game.name || game.game?.name || 'Unknown'}</h3>
-      <div class="game-meta">
-        <span class="game-tag ${platformClass}">${platformName}</span>
-        <span class="game-tag tag-type">${game.typeName || game.type || '游戏'}</span>
+    <div class="game-card-content">
+      <div class="game-banner ${platformClass}">
+        <span class="platform-badge ${platformClass}">${game.platform}</span>
+        ${game.icon || '🎮'}
       </div>
-      <div class="game-rating">
-        <span class="stars">${getStars(game.rating || 4.0)}</span>
-        <span class="rating-number">${(game.rating || 4.0).toFixed(1)}</span>
-        ${game.players ? `<span class="rating-number">| ${game.players}</span>` : ''}
+      <div class="game-info">
+        <h3 class="game-title">${game.name}</h3>
+        <div class="game-meta">
+          <span class="game-tag tag-type">${game.typeName || game.type}</span>
+          <span class="game-tag tag-rating">⭐ ${game.rating?.toFixed(1) || 'N/A'}</span>
+        </div>
+        <div class="game-rating">
+          <span class="stars">${getStars(game.rating || 4.0)}</span>
+          ${game.players ? `<span class="rating-value">${game.players}</span>` : ''}
+        </div>
+        <p class="game-description">${game.description || '暂无描述'}</p>
+        <a href="${game.link}" target="_blank" rel="noopener" class="game-link">
+          🎮 前往下载
+        </a>
       </div>
-      <p class="game-description">${game.description || game.game?.description || '暂无描述'}</p>
     </div>
   `;
-  
-  // Add click handler
-  card.addEventListener('click', () => {
-    const link = game.link || game.game?.link;
-    if (link) window.open(link, '_blank');
-  });
   
   return card;
 }
@@ -133,11 +191,9 @@ function setupFilters() {
   const filterBtns = document.querySelectorAll('.filter-btn[data-filter]');
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      // Update active state
       filterBtns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       
-      // Apply filter
       currentFilter = btn.getAttribute('data-filter');
       filterGames(currentFilter);
     });
@@ -159,12 +215,12 @@ function filterGames(filter) {
     );
   }
   
-  renderGames('steam-grid', filteredGames, 50);
+  renderGames('steam-grid', filteredGames, 20);
 }
 
 // Setup Navigation
 function setupNavigation() {
-  const navLinks = document.querySelectorAll('.nav-links a');
+  const navLinks = document.querySelectorAll('.nav-btn');
   navLinks.forEach(link => {
     link.addEventListener('click', (e) => {
       navLinks.forEach(l => l.classList.remove('active'));
@@ -173,44 +229,74 @@ function setupNavigation() {
   });
 }
 
-// Update Last Modified
-function updateLastModified() {
+// Setup Scroll Spy
+function setupScrollSpy() {
+  const sections = document.querySelectorAll('section[id]');
+  
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          btn.classList.remove('active');
+          if (btn.getAttribute('href') === `#${id}`) {
+            btn.classList.add('active');
+          }
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+  
+  sections.forEach(section => observer.observe(section));
+}
+
+// Update Footer
+function updateFooter(meta) {
   const lastUpdateEl = document.getElementById('last-update');
-  if (lastUpdateEl && gamesData?.meta?.lastUpdated) {
-    const date = new Date(gamesData.meta.lastUpdated);
-    lastUpdateEl.textContent = date.toLocaleDateString('zh-CN');
+  const nextUpdateEl = document.getElementById('next-update');
+  
+  if (lastUpdateEl && meta?.lastUpdated) {
+    const date = new Date(meta.lastUpdated);
+    lastUpdateEl.textContent = date.toLocaleString('zh-CN');
+  }
+  
+  if (nextUpdateEl && meta?.nextUpdate) {
+    const date = new Date(meta.nextUpdate);
+    nextUpdateEl.textContent = date.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
   }
 }
 
-// Show Fallback Message
-function showFallbackMessage() {
-  const containers = ['steam-grid', 'epic-grid', 'high-rating-grid'];
-  containers.forEach(id => {
-    const container = document.getElementById(id);
-    if (container) {
-      container.innerHTML = `
-        <div style="grid-column: 1/-1; text-align: center; padding: 3rem; color: var(--text-secondary);">
-          <p style="font-size: 1.2rem; margin-bottom: 1rem;">🔄 正在加载游戏数据...</p>
-          <p>如果长时间未加载，请检查 data.json 文件是否存在</p>
-        </div>
-      `;
-    }
-  });
+// Show Error Message
+function showErrorMessage() {
+  const loading = document.getElementById('loading');
+  if (loading) {
+    loading.innerHTML = `
+      <div style="text-align: center; padding: 2rem;">
+        <p style="font-size: 3rem; margin-bottom: 1rem;">⚠️</p>
+        <p style="color: var(--neon-pink); font-weight: 600;">数据加载失败</p>
+        <p style="color: var(--text-secondary); margin-top: 0.5rem;">请检查 data.json 文件是否存在</p>
+        <button class="filter-btn" onclick="location.reload()" style="margin-top: 1rem;">
+          🔄 重新加载
+        </button>
+      </div>
+    `;
+    loading.style.display = 'block';
+  }
 }
 
-// Load More Games (global function for onclick)
+// Load More Games (global function)
 window.loadMoreGames = function(containerId) {
   if (!gamesData) return;
   
   let games = [];
   if (containerId === 'steam-grid') games = gamesData.steam.games;
   else if (containerId === 'epic-grid') games = gamesData.epic.games;
-  else if (containerId === 'high-rating-grid') games = gamesData.highRating.games;
+  else if (containerId === 'top-rated-grid') games = gamesData.topRated.games;
   
   renderGames(containerId, games, games.length);
 };
 
-// Auto Update Check (预留自动更新接口)
+// Auto Update Check
 setInterval(async () => {
   console.log('🔄 Checking for game data updates...');
   try {
@@ -221,12 +307,10 @@ setInterval(async () => {
       console.log('✅ New data available, reloading...');
       gamesData = newData;
       loadGameData();
-      
-      // Show update notification
       showUpdateNotification();
     }
   } catch (error) {
-    console.log('⚠️ No updates available or check failed');
+    console.log('⚠️ Update check failed');
   }
 }, CONFIG.autoUpdateInterval);
 
@@ -237,12 +321,13 @@ function showUpdateNotification() {
     position: fixed;
     top: 20px;
     right: 20px;
-    background: var(--neon-green);
-    color: var(--bg-primary);
+    background: var(--neon-cyan);
+    color: var(--bg-dark);
     padding: 1rem 2rem;
     border-radius: 12px;
     font-weight: bold;
-    z-index: 1000;
+    z-index: 10000;
+    box-shadow: 0 4px 20px rgba(0, 245, 212, 0.4);
     animation: slideIn 0.3s ease;
   `;
   notification.textContent = '🎮 游戏数据已更新!';
@@ -251,15 +336,5 @@ function showUpdateNotification() {
   setTimeout(() => notification.remove(), 3000);
 }
 
-// Webhook Handler (预留 Webhook 接口)
-// POST /api/update
-// Body: { "action": "update", "source": "webhook" }
-if (window.location.pathname.includes('/api/update')) {
-  // Handle webhook update request
-  console.log('📡 Webhook update request received');
-  // Implementation depends on server environment
-}
-
-console.log('🎮 Game Website Script Loaded');
-console.log('📡 API Endpoint:', CONFIG.apiEndpoint);
-console.log('🔄 Auto-update interval:', CONFIG.autoUpdateInterval / 1000, 'seconds');
+console.log('🎮 Game Website Script v' + CONFIG.version + ' Loaded');
+console.log('🔧 front-end-design skill by JARVIS');
