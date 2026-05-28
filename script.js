@@ -48,6 +48,9 @@ async function loadGameData() {
     // Update footer
     updateFooter(gamesData.meta);
     
+    // Render news
+    renderNews(gamesData.news || []);
+    
     // Hide loading
     document.getElementById('loading').style.display = 'none';
     
@@ -336,5 +339,46 @@ function showUpdateNotification() {
   setTimeout(() => notification.remove(), 3000);
 }
 
-console.log('🎮 Game Website Script v' + CONFIG.version + ' Loaded');
+// Render News
+function renderNews(news) {
+  const container = document.getElementById("news-grid");
+  if (!container || !news || news.length === 0) {
+    if (container) {
+      container.innerHTML = `<div class="news-empty">📭 暂无游戏资讯</div>`;
+    }
+    return;
+  }
+  
+  container.innerHTML = "";
+  
+  news.forEach(item => {
+    const card = createNewsCard(item);
+    container.appendChild(card);
+  });
+}
+
+// Create News Card
+function createNewsCard(item) {
+  const card = document.createElement("div");
+  card.className = "news-card";
+  
+  const sourceClass = item.source?.toLowerCase() === "steam" ? "steam" : "epic";
+  const sourceIcon = item.source?.toLowerCase() === "steam" ? "🔵" : "🟢";
+  
+  card.innerHTML = `
+    <span class="news-source ${sourceClass}">${sourceIcon} ${item.source || "游戏"}</span>
+    <h3 class="news-title">${item.title}</h3>
+    <p class="news-summary">${item.summary}</p>
+    <div class="news-footer">
+      <span class="news-date">📅 ${item.date || "-"}</span>
+      <a href="${item.url || "#"}" target="_blank" rel="noopener" class="news-link">
+        查看详情 →
+      </a>
+    </div>
+  `;
+  
+  return card;
+}
+
+console.log("🎮 Game Website Script v" + CONFIG.version + " Loaded");;
 console.log('🔧 front-end-design skill by JARVIS');

@@ -1,0 +1,77 @@
+name: 🎮 Auto Scrape Game Data
+
+on:
+  schedule:
+    # 每天 UTC 时间 22:00, 4:00, 10:00, 16:00 (北京时间 6:00, 12:00, 18:00, 22:00)
+    - cron: '0 22,4,10,16 * * *'
+  workflow_dispatch:  # 支持手动触发
+  push:
+    branches: [main]
+    paths:
+      - 'scraper.py'
+      - '.github/workflows/scrape.yml'
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+
+    steps:
+      - name: 📥 Checkout repository
+        uses: actions/checkout@v4
+
+      - name: 🐍 Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: 📦 Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          # 无额外依赖，全部使用标准库
+
+      - name: 🕷️ Run game scraper
+        run: |
+          python scraper.py
+        continue-on-error: true
+
+      - name: 📊 Validate data
+        run: |
+          python -c "
+import json
+with open('data.json') as f:
+    data = json.load(f)
+assert 'meta' in data
+assert 'steam' in data and len(data['steam']['games']) > 0
+assert 'epic' in data and len(data['epic']['games']) > 0
+assert 'topRated' in data
+print(f'✅ Validated: {len(data[\"steam\"][\"games\"])} Steam + {len(data[\"epic\"][\"games\"])} Epic games')
+print(f'📅 Last updated: {data[\"meta\"][\"lastUpdated\"]}')
+"
+
+      - name: 📝 Commit and push updates
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          git add data.json scraper.log 2>/dev/null || true
+          
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: auto-update game data $(date '+%Y-%m-%d %H:%M UTC')"
+            git push
+            echo "✅ Changes committed and pushed"
+          else
+            echo "ℹ️ No changes to commit"
+          fi
+
+      - name: 📋 Summary
+        run: |
+          echo "## 🎮 Game Data Update Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "- **Last Updated**: $(python3 -c "import json; d=json.load(open('data.json')); print(d['meta']['lastUpdated'])")" >> $GITHUB_STEP_SUMMARY
+          echo "- **Steam Games**: $(python3 -c "import json; d=json.load(open('data.json')); print(len(d['steam']['games']))")" >> $GITHUB_STEP_SUMMARY
+          echo "- **Epic Games**: $(python3 -c "import json; d=json.load(open('data.json')); print(len(d['epic']['games']))")" >> $GITHUB_STEP_SUMMARY
+          echo "- **Top Rated**: $(python3 -c "import json; d=json.load(open('data.json')); print(len(d['topRated']['games']))")" >> $GITHUB_STEP_SUMMARY
+          echo "- **News Items**: $(python3 -c "import json; d=json.load(open('data.json')); print(len(d.get('news', [])))")" >> $GITHUB_STEP_SUMMARY

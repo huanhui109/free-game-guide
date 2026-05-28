@@ -555,6 +555,110 @@
             margin-top: 1rem;
         }
 
+
+/* 新闻资讯样式 */
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.25rem;
+    margin-top: 2rem;
+}
+
+.news-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.news-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--neon-blue);
+    box-shadow: 0 8px 24px rgba(58, 134, 255, 0.15);
+}
+
+.news-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--gradient-neon);
+    opacity: 0.6;
+}
+
+.news-source {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+.news-source.steam {
+    background: rgba(102, 192, 244, 0.15);
+    color: var(--steam-light);
+}
+
+.news-source.epic {
+    background: rgba(0, 255, 136, 0.15);
+    color: var(--neon-green);
+}
+
+.news-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+}
+
+.news-summary {
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.news-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.news-link {
+    color: var(--neon-blue);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.news-link:hover {
+    color: var(--neon-cyan);
+    text-decoration: underline;
+}
+
+.news-date {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+/* 新闻空状态 */
+.news-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-muted);
+}
+
+
         .api-badge {
             display: inline-flex;
             align-items: center;
@@ -652,6 +756,7 @@
             <a href="#steam" class="nav-btn">🔵 Steam</a>
             <a href="#epic" class="nav-btn">🟢 Epic</a>
             <a href="#top-rated" class="nav-btn">⭐ 高分榜</a>
+            <a href="#news" class="nav-btn">📰 资讯</a>
             <a href="#about" class="nav-btn">📖 关于</a>
         </div>
     </nav>
@@ -727,6 +832,20 @@
             
             <div class="game-grid" id="top-rated-grid">
                 <!-- Games loaded from data.json -->
+            </div>
+        </section>
+
+        <!-- News Section -->
+        <section id="news" class="section">
+            <div class="section-header">
+                <span class="section-icon">📰</span>
+                <div>
+                    <h2 class="section-title">游戏资讯</h2>
+                    <p class="section-subtitle">最新游戏动态与新闻</p>
+                </div>
+            </div>
+            <div class="news-grid" id="news-grid">
+                <!-- News loaded from data.json -->
             </div>
         </section>
 
